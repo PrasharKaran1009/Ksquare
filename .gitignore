@@ -1,2 +1,4 @@
-# KSquare Framework Engine (portable, project-agnostic)
-ksquare/
+# Build and local cache
+node_modules/
+.DS_Store
+Thumbs.db
