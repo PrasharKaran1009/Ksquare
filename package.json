@@ -1,0 +1,16 @@
+{
+  "name": "ksquare",
+  "version": "1.0.0",
+  "description": "KSquare: Portable AI Engineering Intelligence Framework",
+  "main": "bin/ksquare.js",
+  "bin": {
+    "ksquare": "./bin/ksquare.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrasharKaran1009/Ksquare.git"
+  },
+  "keywords": ["ai", "agents", "engineering", "architecture", "framework", "ksquare"],
+  "author": "Karan Prashar",
+  "license": "MIT"
+}
