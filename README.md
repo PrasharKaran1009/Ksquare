@@ -1,144 +1,183 @@
-# 🔲 KSquare (V2)
+# KSquare (V2)
 ### Portable AI Engineering Intelligence Framework
-*Turn any AI coding agent from a prototype generator into a disciplined Staff/Principal Systems Architect.*
+*Guide existing AI coding agents to investigate before assuming, make surgical changes, verify with observable evidence, and maintain auditable living blueprints.*
 
 ---
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Multi-Agent Ready](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Copilot-8A2BE2)](https://github.com/PrasharKaran1009/Ksquare)
-[![Zero-Install](https://img.shields.io/badge/Run-npx%20instant-success)](https://github.com/PrasharKaran1009/Ksquare)
-
-## 💡 The Core Problem
-
-Modern frontier AI models possess vast software engineering knowledge, but when operating inside real repositories, their practical behavior frequently resembles that of an inexperienced junior developer:
-- They implement before adequately investigating existing code.
-- They settle for the first plausible approach rather than exploring trade-offs.
-- They fake missing creative assets or external dependencies with procedural hacks.
-- They treat a simple `exit code 0` as proof of architectural correctness.
-- They over-engineer simple tasks and under-engineer complex boundaries.
-- They fail to independently review their own changes.
-
-**KSquare V2** bridges this gap. Operating as a **portable, project-agnostic engineering intelligence framework**, it provides the missing cognitive scaffolding: process proportionality, pre-implementation Definitions of Done, boundary discipline, observable evidence verification, and independent review.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-339933)](package.json)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-brightgreen)](package.json)
+[![Multi-Agent Ready](https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Copilot-8A2BE2)](https://github.com/PrasharKaran1009/Ksquare)
 
 ---
 
-## ⚡ Instant Summon (Zero Installation)
+## The Problem
 
-In **any project directory** on **any machine**, simply run:
+Frontier AI models hold deep engineering knowledge, yet inside real repositories they often behave like rushed junior developers:
+- Implementing before reading existing code or clarifying ambiguities.
+- Making drive-by refactors and unrelated formatting edits outside the requested scope.
+- Fabricating missing creative assets, datasets, or credentials with procedural hacks.
+- Treating a command's `exit code 0` as proof of correctness without inspecting observable output.
+- Over-engineering prototypes and under-engineering high-impact boundaries.
+- Grading their own work inside the same biased conversation context.
+
+**KSquare V2** addresses these failure modes without replacing your coding agent, requiring paid APIs, or adding external runtime dependencies.
+
+---
+
+## Architecture
+
+![KSquare V2 System Architecture](docs/architecture.svg)
+
+KSquare separates **CLI distribution**, the **universal protocol engine** (`ksquare/`, gitignored in target projects), and **living project state** (`blueprints/`, committed to Git). At runtime, the host AI coding agent auto-loads `AGENTS.md`, answering trivial queries directly while routing feature work and explicit commands (`KSquare: init`, `KSquare: audit`, `KSquare: iterate`, `KSquare: scan`, `KSquare: review`) to the appropriate protocol.
+
+- Full architecture breakdown: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Mermaid source diagram: [docs/architecture.mmd](docs/architecture.mmd)
+- Design decisions & trade-offs: [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)
+
+---
+
+## Key Capabilities (V2)
+
+1. **Interactive Co-Design & Project Context (`ksquare/intake.md`)**:
+   - *Brand-New Projects*: Open co-design conversation absorbing your ideas, references, and goals, pushing back on weak assumptions, designing Day-1 architecture against all **10 Engineering Quality Pillars**, and locking measurable expectations before coding begins.
+   - *Existing Projects*: Pre-flight diagnostics discovering stack, stage (`prototype` vs. `production`), scale targets, external boundaries, and existing tooling.
+2. **10-Pillar Deep Codebase Overhaul (`ksquare/audit.md`)**:
+   `KSquare: audit` runs a full 15-phase discovery, Mermaid/SVG diagram generation, safe incremental hardening across the **10 Engineering Quality Pillars** (clean folder structure, business logic/UI separation, verified dead/duplicate removal, naming consistency, error handling & logging, env/secret separation, reusable modularity, state management, codebase docs, scalable APIs), testing, and final engineering report.
+3. **Closed-Loop Ratchet Iteration (`ksquare/iterate.md`)**:
+   `KSquare: iterate` synthesizes **Ralph Loop** (disk-as-memory + backpressure), **Karpathy’s AutoResearch** (immutable evaluator + keep-or-revert ratchet + `blueprints/iterations.tsv`), and **Anthropic’s Evaluator-Optimizer** pattern—iterating with surgical changes until locked expectations are met without reward hacking.
+4. **Decision Intelligence, Surgical Changes & Observable Evidence (`ksquare/KSQUARE.md`)**:
+   - **Process Proportionality**: 7-question check + Low/Medium/High reversibility tiers (zero ceremony for trivial fixes; ADRs for high-impact boundaries).
+   - **Rule 4 (Surgical Changes)** *(inspired by Andrej Karpathy's LLM coding guidelines)*: Modify only what the task requires; no drive-by refactors or unrelated reformatting; every changed line traces to the request.
+   - **Rule 5 (Observable Evidence)**, **Rule 9 (Bounded Recovery)**, **Rule 11 (Stop-or-Ask / Anti-Asset-Fabrication)**, & **Rule 12 (Anti-Reward-Hacking)**.
+5. **Independent Task-Level Review (`ksquare/review.md`)**:
+   `KSquare: review` audits diffs, test logs, and the Definition of Done across 8 dimensions in a fresh, read-only subagent (Mode A) or standalone copy-paste review packet (Mode B).
+6. **Fast Read-Only Audits & Condition-Keyed Lessons (`ksquare/scan.md`, `blueprints/lessons.md`)**:
+   `KSquare: scan` verifies drift, core leakage, and test integrity with 4 strict status states; `blueprints/lessons.md` records condition-keyed failures (`Trigger -> Root Cause -> Fix`) with human-gated core promotion.
+
+---
+
+## Prerequisites & Installation
+
+* **Prerequisite**: Node.js `>= 18.0.0` (zero third-party dependencies).
+
+Run in **any target project directory**:
 
 ```bash
 npx github:PrasharKaran1009/Ksquare
 ```
 
-*(Or install it globally: `npm i -g github:PrasharKaran1009/Ksquare` and run `ksquare`)*
+Or install globally:
 
-### What happens in 1 second:
-1. Injects the gitignored `ksquare/` intelligence engine and templates into your project.
-2. Creates the lightweight universal `AGENTS.md` root pointer.
-3. Automatically appends `ksquare/` to your `.gitignore` so your repository stays clean.
+```bash
+npm install -g github:PrasharKaran1009/Ksquare
+ksquare
+```
 
----
-
-## 🧠 The Six V2 Engineering Capabilities
-
-1. **Project Context Intelligence (`ksquare/intake.md`)**:
-   Captures project stage (`prototype` vs. `production`), primary objectives, scale targets, and existing constraints during pre-flight diagnostics. Distinguishes User Requirements, Observed Facts, Assumptions, and Recommendations.
-2. **Process Proportionality & Engineering Decisions (`ksquare/KSQUARE.md`)**:
-   Scales process to impact:
-   - *Low Impact*: Direct execution, zero unnecessary ceremonies.
-   - *Medium Impact*: Lightweight Definition of Done and recorded assumptions.
-   - *High Impact*: Architecture deliberation, trade-off matrices, and Architecture Decision Records in `blueprints/decisions/`.
-3. **Boundary & Feasibility Discipline (Stop-or-Ask)**:
-   Clear rules for missing dependencies:
-   - *Internal Code*: Investigate and implement; never mock internal code to avoid understanding.
-   - *External APIs with Known Contracts*: Decoupled, labeled mocks permitted with recorded integration requirements.
-   - *Unknown Contracts / Assets / Keys*: Stop and ask. Never procedurally fake creative assets or credentials.
-4. **Observable Verification & Anti-Reward-Hacking (`ksquare/scan.md`)**:
-   Rule 5 rewritten: *Never claim a requirement is satisfied solely because a command returned exit code 0.* Requires observable artifact and behavioral evidence. Forbids deleting tests, weakening assertions, or hardcoding return values.
-5. **Task-Level Independent Review (`ksquare/review.md`)**:
-   Dedicated command (`KSquare: review`). Dispatches an isolated read-only reviewer (subagent or standalone packet) evaluating diffs against the Definition of Done across 8 dimensions.
-6. **Controlled Project Lessons (`blueprints/lessons.md`)**:
-   Condition-keyed failure tracking (`Trigger Condition -> Root Cause -> Corrective Approach`). Prevents memory bloat; requires multi-project evidence and explicit human approval before core promotion.
-
----
-
-## 📂 The Two-Tier Architecture
-
-KSquare operates on a strict separation of **Engine vs. Living State**:
+### CLI Options
 
 ```text
-my-project/
-├── .gitignore          <-- Ignores ksquare/
-├── AGENTS.md           <-- Lightweight universal pointer (auto-loaded)
-│
-├── ksquare/            <-- THE UNIVERSAL ENGINE (gitignored, portable, zero repo bloat)
-│   ├── KSQUARE.md      <-- Core operating rules, process proportionality & reasoning protocols
-│   ├── intake.md       <-- Pre-flight diagnostics and context discovery
-│   ├── scan.md         <-- Read-only audit with 4 strict status states
-│   ├── review.md       <-- Task-level independent quality review workflow
-│   └── templates.md    <-- Standardized markdown blueprint templates
-│
-└── blueprints/         <-- THE LIVING STATE (committed to git, self-contained)
-    ├── status.md       <-- Operating context, active Definition of Done, and 3-session log
-    ├── system_design.md<-- Component boundaries, data flow & Verification Strategy
-    ├── roadmap.md      <-- Milestones driven by numerical upgrade triggers
-    ├── scan_report.md  <-- Evidence-backed audit reports (Observed vs. Inferred)
-    ├── decisions/      <-- (Optional) High-impact Architecture Decision Records (ADRs)
-    ├── lessons.md      <-- (Optional) Condition-keyed project failure patterns
-    └── documentation/  <-- (Optional) Deep-dive domain research, models & concurrency specs
+ksquare [options]
+
+Options:
+  -t, --target <dir>   Target project directory (defaults to current working directory)
+      --dry-run        Preview actions without writing any files
+  -v, --version        Print version number
+  -h, --help           Show help message
+```
+
+### What Installation Does
+1. Copies the 7 universal engine files into `ksquare/` (refuses self-installation into KSquare's own repo and skips symlinks).
+2. Creates or non-destructively updates `AGENTS.md` using `<!-- KSQUARE:START -->` / `<!-- KSQUARE:END -->` markers so custom user rules are never overwritten.
+3. Appends a line-anchored `ksquare/` entry to `.gitignore` if not already present.
+
+---
+
+## The Five Invocation Commands
+
+| Command | Purpose | Writes To |
+| :--- | :--- | :--- |
+| `KSquare: init` | New-project Co-Design chat (10 Pillars + locked metrics) OR existing-repo quick onboarding | `blueprints/` |
+| `KSquare: audit` | Full 15-phase codebase audit, Mermaid/SVG diagram, 10-Pillar safe refactoring, tests, final report | `docs/`, refactored code, `blueprints/status.md` |
+| `KSquare: iterate` | Closed-loop ratchet (`diagnose/search -> surgical edit -> locked eval -> KEEP/REVERT`) | Scoped code, `blueprints/iterations.tsv`, `lessons.md` |
+| `KSquare: scan` | Fast, strictly read-only health check (drift, core leakage, test integrity, 4 status states) | `blueprints/scan_report.md` only |
+| `KSquare: review` | Task-level independent review against Definition of Done (Mode A subagent or Mode B packet) | Read-only (report in chat) |
+
+---
+
+## Repository Structure
+
+```text
+Ksquare/
+├── bin/ksquare.js             # Thin CLI entrypoint (--help, --version, --dry-run, --target)
+├── lib/installer.js           # Zero-dependency installer module (safe copy, marker sync, gitignore)
+├── ksquare/                   # Universal project-agnostic engine (copied into target repos)
+│   ├── KSQUARE.md             # 7 lenses, 7-Q check, proportionality, 12 core operating rules
+│   ├── intake.md              # KSquare: init (Co-Design for new repos / quick onboard for existing)
+│   ├── audit.md               # KSquare: audit (10 Engineering Pillars + 15-phase overhaul)
+│   ├── iterate.md             # KSquare: iterate (Closed-loop ratchet: Ralph + AutoResearch + Eval-Opt)
+│   ├── scan.md                # KSquare: scan read-only audit protocol
+│   ├── review.md              # KSquare: review independent review protocol
+│   └── templates.md           # 10 canonical blueprint & ledger templates
+├── scripts/validate-core.js   # Protocol integrity validator
+├── tests/                     # Built-in node:test unit & integration suite
+│   ├── installer.test.js
+│   └── core-integrity.test.js
+├── docs/                      # Audit, architecture, diagrams (mmd + svg), design decisions, roadmap
+├── AGENTS.md                  # Canonical bounded routing pointer
+├── LICENSE                    # MIT License
+└── package.json               # Package manifest with strict "files" allowlist
 ```
 
 ---
 
-## 🚀 The Three Invocation Commands
+## Development & Testing
 
-### 1. Initialize a Project
-```text
-KSquare: init
-```
-Runs pre-flight diagnostics, establishes project stage (`prototype` or `production`), asks at most 3–5 clarifying questions, discovers existing test infrastructure, and generates the initial `blueprints/` directory.
+No `npm install` is required (zero dependencies). Run the full verification suite locally:
 
-### 2. Run a Read-Only System Audit
-```text
-KSquare: scan
+```bash
+npm run validate   # Runs 34 protocol integrity checks (scripts/validate-core.js)
+npm test           # Runs Node built-in test runner (tests/*.test.js)
+npm run check      # Runs both validate and test
 ```
-Performs a strictly read-only audit of repo progress, verifies blueprint consistency, audits core leakage and test integrity, executes discovered verification tools, and writes `blueprints/scan_report.md` with one of 4 strict states:
-- `STATUS: INITIALIZED`
-- `STATUS: NOMINAL`
-- `STATUS: ISSUES OBSERVED`
-- `STATUS: VERIFICATION INCOMPLETE`
 
-### 3. Conduct an Independent Task Review
-```text
-KSquare: review
+To inspect exact files included in the `npx` distribution tarball:
+
+```bash
+npm pack --dry-run
 ```
-Evaluates completed implementation against the original task and Definition of Done across 8 dimensions (requirements, defects, architecture, edge cases, complexity, assumptions, security, evidence gaps) using an isolated read-only subagent or standalone review packet.
 
 ---
 
-## 🎓 The Algorithm Mentorship Workflow
+## Cross-Agent Compatibility & Optional Integrations
 
-When an algorithmic challenge arises:
-- The agent proposes an entry and waits for approval.
-- It builds a **`reference`** solution in code and creates:
-  - `spec.md`: Formal problem constraints, $O(N)$ targets, and test contracts (without revealing the algorithm name).
-  - `learning.md`: Explains the standard algorithm name, mathematical proof, and trade-offs ("read after trying").
-- You can build your **`experimental`** solution in code. Only when it passes the verification tests does it swap into the **`active`** codebase.
+- **Google Antigravity / Gemini**: Auto-loads `AGENTS.md`; supports isolated Mode A subagent reviews.
+- **Claude Code**: Reads `AGENTS.md` / `CLAUDE.md`; supports isolated subagent reviews.
+- **Cursor / GitHub Copilot**: Reads root `AGENTS.md`; uses Mode B standalone review packets where isolated subagents are unavailable.
 
----
-
-## 🛠️ Cross-Agent Compatibility & Optional Integrations
-
-KSquare requires zero paid APIs or external dependencies and works with any modern LLM coding assistant:
-- **Google Antigravity / Gemini**: Auto-loads root `AGENTS.md`, supports native isolated subagent review.
-- **Claude Code**: Uses `CLAUDE.md` / `AGENTS.md` context loading and subagent review.
-- **Cursor**: Supported natively via project rules or `AGENTS.md`.
-- **GitHub Copilot**: Reads standard root markdown instructions.
-
-*Optional enhancements*: Local LSP/code-navigation servers (such as Serena MCP) or headless browser verifiers can be paired with KSquare for stronger code search and visual checks, but are never required.
+*Optional enhancements*: Local LSP/code-navigation tools (e.g., Serena MCP) or headless browser verifiers pair cleanly with KSquare but are never required.
 
 ---
 
-## 📄 License
+## Known Limitations
 
-MIT License © 2026 [Karan Prashar](https://github.com/PrasharKaran1009)
+- **Probabilistic Enforcement**: KSquare operates through Markdown protocols and Git-committed blueprints; it cannot technically block an agent from ignoring a rule without host-level permissions or Git hooks.
+- **Host-Dependent Review Isolation**: Mode A automatic isolated review requires a host supporting subagents; single-session hosts fall back honestly to Mode B copy-paste packets.
+- **Empirical Pilot Pending**: Controlled multi-domain benchmarks (Vanilla vs. V1 vs. V2) are planned on the roadmap ([docs/ROADMAP.md](docs/ROADMAP.md)) and have not yet been executed.
+
+---
+
+## Documentation Index
+
+- [docs/PROJECT_AUDIT.md](docs/PROJECT_AUDIT.md) — Initial codebase audit and severity-classified findings
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Discovered architecture, modules, and data flows
+- [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md) — Technical decisions and trade-offs
+- [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) — Refactoring and hardening changelog
+- [docs/ROADMAP.md](docs/ROADMAP.md) — Prioritized next milestones
+- [docs/FINAL_ENGINEERING_REPORT.md](docs/FINAL_ENGINEERING_REPORT.md) — Final engineering verification report
+
+---
+
+## License
+
+[MIT License](LICENSE) © 2026 [Karan Prashar](https://github.com/PrasharKaran1009)

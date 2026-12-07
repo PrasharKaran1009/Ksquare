@@ -1,0 +1,63 @@
+flowchart TB
+    subgraph DIST["1. CLI Distribution & Installation Layer (KSquare Repo)"]
+        USER["Developer Terminal<br/>npx github:PrasharKaran1009/Ksquare"]
+        CLI["bin/ksquare.js<br/>CLI Entrypoint (--help, --version, --dry-run, --target)"]
+        INST["lib/installer.js<br/>Self-install Guard | Safe Copy | Marker Sync | .gitignore Regex"]
+        SRC["Source Engine Files<br/>ksquare/*.md"]
+        USER --> CLI
+        CLI --> INST
+        SRC --> INST
+    end
+
+    subgraph TARGET["2. Target Project Workspace"]
+        AGENTS["AGENTS.md<br/>Bounded Routing Pointer<br/>(&lt;!-- KSQUARE:START/END --&gt;)"]
+        GITIGN[".gitignore<br/>Ignores ksquare/"]
+
+        subgraph ENGINE["Tier 1: Universal Engine (gitignored: ksquare/)"]
+            CORE["KSQUARE.md<br/>7 Lenses | Proportionality | 12 Rules"]
+            INTAKE["intake.md<br/>KSquare: init (Co-Design / Onboard)"]
+            AUDIT["audit.md<br/>KSquare: audit (10 Pillars + 15 Phases)"]
+            ITER["iterate.md<br/>KSquare: iterate (Closed-Loop Ratchet)"]
+            SCAN["scan.md<br/>KSquare: scan (Read-Only)"]
+            REVIEW["review.md<br/>KSquare: review (Mode A / B)"]
+            TPL["templates.md<br/>10 Blueprint & Ledger Templates"]
+        end
+
+        subgraph STATE["Tier 2: Living Project State (committed: blueprints/)"]
+            STATUS["status.md<br/>Stage, Constraints, Locked Metrics, DoD"]
+            SYSDES["system_design.md<br/>Boundaries & Verification Strategy"]
+            ROAD["roadmap.md<br/>Milestones & Scale Triggers"]
+            REPORT["scan_report.md<br/>4-State Audit Report"]
+            OPT["Optional: iterations.tsv | decisions/ (ADRs) | lessons.md | documentation/ | algorithms/"]
+        end
+    end
+
+    subgraph AGENT["3. Host AI Coding Agent (Antigravity / Claude Code / Cursor / Copilot)"]
+        HOST["Primary Agent Session"]
+        SUB["Isolated Read-Only Reviewer<br/>(Mode A Subagent or Mode B Fresh Chat Packet)"]
+    end
+
+    INST -->|"copies"| ENGINE
+    INST -->|"non-destructive marker sync"| AGENTS
+    INST -->|"line-anchored entry"| GITIGN
+
+    HOST -->|"auto-loads"| AGENTS
+    AGENTS -->|"trivial Q&A: answer directly"| HOST
+    AGENTS -->|"code changes"| STATUS
+    AGENTS -->|"non-trivial tasks & commands"| CORE
+
+    CORE -->|"KSquare: init"| INTAKE
+    INTAKE -->|"renders"| TPL
+    TPL -->|"generates"| STATE
+
+    CORE -->|"KSquare: audit"| AUDIT
+    AUDIT -->|"populates targets"| STATUS
+
+    CORE -->|"KSquare: iterate"| ITER
+    ITER -->|"KEEP/REVERT ledger"| OPT
+
+    CORE -->|"KSquare: scan"| SCAN
+    SCAN -->|"overwrites only"| REPORT
+
+    CORE -->|"KSquare: review"| REVIEW
+    REVIEW -->|"diff + DoD + test logs (no builder rationale)"| SUB

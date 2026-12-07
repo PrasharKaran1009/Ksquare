@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-labelledby="title desc">
+  <title id="title">KSquare V2 System Architecture</title>
+  <desc id="desc">Architecture diagram showing KSquare CLI distribution, Two-Tier Engine vs Living State workspace layout, and Host AI Agent runtime routing.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .zone { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 12; }
+      .subzone-engine { fill: #172554; stroke: #3b82f6; stroke-width: 1.5; rx: 10; }
+      .subzone-state { fill: #064e3b; stroke: #10b981; stroke-width: 1.5; rx: 10; }
+      .box { fill: #0f172a; stroke: #64748b; stroke-width: 1.5; rx: 8; }
+      .box-accent { fill: #1e1b4b; stroke: #818cf8; stroke-width: 1.6; rx: 8; }
+      .box-blue { fill: #0f172a; stroke: #60a5fa; stroke-width: 1.4; rx: 7; }
+      .box-green { fill: #0f172a; stroke: #34d399; stroke-width: 1.4; rx: 7; }
+      .box-amber { fill: #271b0d; stroke: #f59e0b; stroke-width: 1.5; rx: 8; }
+      .title-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #f8fafc; }
+      .subtitle-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #94a3b8; }
+      .zone-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #cbd5e1; letter-spacing: 0.4px; }
+      .box-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #f1f5f9; }
+      .box-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #94a3b8; }
+      .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600; fill: #cbd5e1; }
+      .arrow { stroke: #94a3b8; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead); }
+      .arrow-blue { stroke: #60a5fa; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead-blue); }
+      .arrow-green { stroke: #34d399; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead-green); }
+      .arrow-amber { stroke: #f59e0b; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead-amber); }
+    </style>
+    <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#94a3b8" />
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#60a5fa" />
+    </marker>
+    <marker id="arrowhead-green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#34d399" />
+    </marker>
+    <marker id="arrowhead-amber" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#f59e0b" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1120" height="760" />
+
+  <!-- Header -->
+  <text x="32" y="38" class="title-text">KSquare V2 — System Architecture</text>
+  <text x="32" y="58" class="subtitle-text">Zero-Dependency Node.js CLI Installer + Two-Tier Markdown Engineering Protocol (Engine vs. Living State)</text>
+
+  <!-- Zone 1: CLI Distribution Layer -->
+  <rect class="zone" x="28" y="76" width="1064" height="122" />
+  <text x="44" y="100" class="zone-label">1. CLI DISTRIBUTION &amp; INSTALLATION LAYER (KSquare Package)</text>
+
+  <rect class="box" x="48" y="114" width="265" height="66" />
+  <text x="64" y="138" class="box-title">Developer Terminal</text>
+  <text x="64" y="158" class="box-sub">npx github:PrasharKaran1009/Ksquare</text>
+  <text x="64" y="172" class="box-sub">Flags: --help | --version | --dry-run</text>
+
+  <rect class="box-accent" x="372" y="114" width="250" height="66" />
+  <text x="388" y="138" class="box-title">bin/ksquare.js (CLI Entrypoint)</text>
+  <text x="388" y="158" class="box-sub">Parses args &amp; exit codes</text>
+  <text x="388" y="172" class="box-sub">Delegates I/O to lib/installer.js</text>
+
+  <rect class="box-accent" x="682" y="114" width="388" height="66" />
+  <text x="698" y="138" class="box-title">lib/installer.js (Core Installer Module)</text>
+  <text x="698" y="158" class="box-sub">Self-install guard | Safe copy (no symlinks)</text>
+  <text x="698" y="172" class="box-sub">Bounded AGENTS.md sync | Line-anchored .gitignore</text>
+
+  <line class="arrow" x1="313" y1="147" x2="368" y2="147" />
+  <line class="arrow" x1="622" y1="147" x2="678" y2="147" />
+
+  <!-- Zone 2: Target Project Workspace -->
+  <rect class="zone" x="28" y="226" width="1064" height="360" />
+  <text x="44" y="250" class="zone-label">2. TARGET PROJECT WORKSPACE</text>
+
+  <!-- Root Files Row -->
+  <rect class="box-amber" x="48" y="266" width="490" height="58" />
+  <text x="64" y="290" class="box-title">AGENTS.md (Root Routing Pointer)</text>
+  <text x="64" y="309" class="box-sub">Bounded markers (&lt;!-- KSQUARE:START/END --&gt;) preserve custom user rules</text>
+
+  <rect class="box" x="580" y="266" width="490" height="58" />
+  <text x="596" y="290" class="box-title">.gitignore (Repository Hygiene)</text>
+  <text x="596" y="309" class="box-sub">Ignores ksquare/ so engine stays portable; blueprints/ stays committed</text>
+
+  <!-- Installer to Target arrows -->
+  <path class="arrow-amber" d="M 800 180 L 800 206 L 293 206 L 293 262" />
+  <text x="310" y="201" class="edge-label">marker sync</text>
+
+  <path class="arrow" d="M 876 180 L 876 262" />
+  <text x="886" y="216" class="edge-label">line-anchored entry</text>
+
+  <!-- Tier 1: Universal Engine -->
+  <rect class="subzone-engine" x="48" y="346" width="490" height="224" />
+  <text x="64" y="370" class="zone-label">TIER 1 — UNIVERSAL ENGINE (ksquare/, gitignored)</text>
+
+  <rect class="box-blue" x="64" y="382" width="458" height="46" />
+  <text x="80" y="401" class="box-title">KSQUARE.md (Core Protocol Engine)</text>
+  <text x="80" y="418" class="box-sub">7 Lenses | 7-Q Check | Low/Med/High Proportionality | 12 Rules</text>
+
+  <rect class="box-blue" x="64" y="436" width="146" height="58" />
+  <text x="74" y="456" class="box-title">intake.md</text>
+  <text x="74" y="472" class="box-sub">KSquare: init</text>
+  <text x="74" y="486" class="box-sub">Co-Design + 10P</text>
+
+  <rect class="box-blue" x="220" y="436" width="146" height="58" />
+  <text x="230" y="456" class="box-title">audit.md</text>
+  <text x="230" y="472" class="box-sub">KSquare: audit</text>
+  <text x="230" y="486" class="box-sub">10 Pillars + 15Ph</text>
+
+  <rect class="box-blue" x="376" y="436" width="146" height="58" />
+  <text x="386" y="456" class="box-title">iterate.md</text>
+  <text x="386" y="472" class="box-sub">KSquare: iterate</text>
+  <text x="386" y="486" class="box-sub">Ratchet Loop</text>
+
+  <rect class="box-blue" x="64" y="502" width="146" height="56" />
+  <text x="74" y="522" class="box-title">scan.md</text>
+  <text x="74" y="538" class="box-sub">KSquare: scan</text>
+  <text x="74" y="551" class="box-sub">Read-only check</text>
+
+  <rect class="box-blue" x="220" y="502" width="146" height="56" />
+  <text x="230" y="522" class="box-title">review.md</text>
+  <text x="230" y="538" class="box-sub">KSquare: review</text>
+  <text x="230" y="551" class="box-sub">Mode A / B critic</text>
+
+  <rect class="box-blue" x="376" y="502" width="146" height="56" />
+  <text x="386" y="522" class="box-title">templates.md</text>
+  <text x="386" y="538" class="box-sub">10 canonical</text>
+  <text x="386" y="551" class="box-sub">blueprints + tsv</text>
+
+  <!-- Installer to Engine arrow -->
+  <path class="arrow-blue" d="M 960 180 L 960 212 L 560 212 L 560 411 L 542 411" />
+  <text x="968" y="216" class="edge-label">copies 7 files</text>
+
+  <!-- Tier 2: Living Project State -->
+  <rect class="subzone-state" x="580" y="346" width="490" height="224" />
+  <text x="596" y="370" class="zone-label">TIER 2 — LIVING PROJECT STATE (blueprints/, committed)</text>
+
+  <rect class="box-green" x="596" y="384" width="224" height="54" />
+  <text x="610" y="406" class="box-title">status.md</text>
+  <text x="610" y="424" class="box-sub">Stage, DoD, Constraints, Log</text>
+
+  <rect class="box-green" x="832" y="384" width="222" height="54" />
+  <text x="846" y="406" class="box-title">system_design.md</text>
+  <text x="846" y="424" class="box-sub">Boundaries &amp; Verification Plan</text>
+
+  <rect class="box-green" x="596" y="450" width="224" height="50" />
+  <text x="610" y="472" class="box-title">roadmap.md</text>
+  <text x="610" y="489" class="box-sub">Milestones &amp; Scale Triggers</text>
+
+  <rect class="box-green" x="832" y="450" width="222" height="50" />
+  <text x="846" y="472" class="box-title">scan_report.md</text>
+  <text x="846" y="489" class="box-sub">4-State Evidence Audit Report</text>
+
+  <rect class="box-green" x="596" y="510" width="458" height="48" />
+  <text x="610" y="531" class="box-title">Optional Artifacts (Created Only When Justified)</text>
+  <text x="610" y="547" class="box-sub">iterations.tsv | decisions/ (ADRs) | lessons.md | documentation/ | algorithms/</text>
+
+  <!-- Cross-tier arrow (Engine -> State) -->
+  <line class="arrow-green" x1="538" y1="475" x2="576" y2="475" />
+
+  <!-- Zone 3: Host AI Coding Agent Layer -->
+  <rect class="zone" x="28" y="612" width="1064" height="122" />
+  <text x="44" y="636" class="zone-label">3. HOST AI CODING AGENT RUNTIME (Antigravity / Claude Code / Cursor / GitHub Copilot)</text>
+
+  <rect class="box-accent" x="48" y="652" width="490" height="64" />
+  <text x="64" y="676" class="box-title">Primary Coding Agent Session</text>
+  <text x="64" y="694" class="box-sub">Loads AGENTS.md -&gt; trivial Q&amp;A direct | code tasks -&gt; status.md + KSQUARE.md</text>
+  <text x="64" y="708" class="box-sub">Commands: init | audit | iterate | scan | review</text>
+
+  <rect class="box-amber" x="580" y="652" width="490" height="64" />
+  <text x="596" y="676" class="box-title">Independent Read-Only Reviewer (KSquare: review)</text>
+  <text x="596" y="694" class="box-sub">Mode A: Fresh read-only subagent | Mode B: Standalone review packet</text>
+  <text x="596" y="708" class="box-sub">Receives: Task + DoD + git diff + test logs (builder rationale stripped)</text>
+
+  <!-- Agent Connections -->
+  <line class="arrow-amber" x1="538" y1="684" x2="576" y2="684" />
+  <line class="arrow-blue" x1="293" y1="652" x2="293" y2="574" />
+  <text x="303" y="604" class="edge-label">reads protocols</text>
+
+  <line class="arrow-green" x1="708" y1="652" x2="708" y2="574" />
+  <text x="718" y="604" class="edge-label">reads/updates blueprints</text>
+</svg>

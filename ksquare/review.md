@@ -44,7 +44,7 @@ When the agent operates inside a single-turn or single-conversation environment 
    The agent compiles a clean, standalone Markdown prompt packet and presents it to the user with the following instruction:
    > *"This host environment does not support isolated subagents. To execute a genuinely independent review without self-preference bias, open a fresh chat session and paste the review packet below."*
 3. **Packet Structure**:
-   ```markdown
+   ````markdown
    # Independent KSquare Task Review Request
    
    Please review the following code changes against the specified requirements. You are a strict, independent Staff Software Engineer. You are strictly read-only.
@@ -69,7 +69,7 @@ When the agent operates inside a single-turn or single-conversation environment 
    ```
    
    Audit the diff against the Definition of Done across the 8 KSquare Review Dimensions and report findings in the standard table.
-   ```
+   ````
 
 ---
 

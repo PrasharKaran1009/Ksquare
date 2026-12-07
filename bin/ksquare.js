@@ -1,80 +1,82 @@
 #!/usr/bin/env node
+'use strict';
 
-const fs = require('fs');
 const path = require('path');
+const pkg = require('../package.json');
+const { installKsquare, parseCliArgs } = require('../lib/installer');
 
-// Target directory is where the user ran the command from
-const targetDir = process.cwd();
-// Source directory is where this package lives
-const sourceDir = path.resolve(__dirname, '..');
+const HELP_TEXT = `
+KSquare v${pkg.version} — Portable AI Engineering Intelligence Framework
 
-console.log('\n🔲 Initializing KSquare Framework in:', targetDir);
+Usage:
+  ksquare [options]
 
-// 1. Copy the ksquare/ directory
-function copyFolderSync(from, to) {
-  if (!fs.existsSync(to)) {
-    fs.mkdirSync(to, { recursive: true });
+Options:
+  -t, --target <dir>   Target project directory (defaults to current working directory)
+      --dry-run        Preview actions without writing any files
+  -v, --version        Print version number
+  -h, --help           Show this help message
+`.trim();
+
+function main(argv) {
+  const args = parseCliArgs(argv);
+
+  if (args.help) {
+    console.log(HELP_TEXT);
+    return 0;
   }
-  fs.readdirSync(from).forEach(element => {
-    const fromPath = path.join(from, element);
-    const toPath = path.join(to, element);
-    if (fs.lstatSync(fromPath).isDirectory()) {
-      copyFolderSync(fromPath, toPath);
-    } else {
-      fs.copyFileSync(fromPath, toPath);
-    }
-  });
+
+  if (args.version) {
+    console.log(pkg.version);
+    return 0;
+  }
+
+  const sourceDir = path.resolve(__dirname, '..');
+  const targetDir = args.targetDir ? path.resolve(args.targetDir) : process.cwd();
+
+  const prefix = args.dryRun ? '[dry-run] ' : '';
+  console.log(`\n${prefix}Initializing KSquare v${pkg.version} in: ${targetDir}`);
+
+  const result = installKsquare({ sourceDir, targetDir, dryRun: args.dryRun });
+
+  console.log(`  ✔ ${prefix}Copied ${result.copiedFiles.length} engine files into ksquare/`);
+  if (result.skippedSymlinks.length > 0) {
+    console.log(`  ! ${prefix}Skipped ${result.skippedSymlinks.length} symlink(s) in source`);
+  }
+
+  const agentsMessages = {
+    created: 'Created AGENTS.md root pointer',
+    'updated-block': 'Updated KSquare block in AGENTS.md (preserved custom content)',
+    'migrated-legacy': 'Migrated legacy AGENTS.md to bounded KSquare markers',
+    appended: 'Appended KSquare block to existing AGENTS.md',
+    unchanged: 'AGENTS.md already up to date',
+  };
+  console.log(`  ✔ ${prefix}${agentsMessages[result.agentsAction]}`);
+
+  const gitignoreMessages = {
+    created: 'Created .gitignore with ksquare/',
+    updated: 'Added ksquare/ to .gitignore',
+    unchanged: '.gitignore already ignores ksquare/',
+  };
+  console.log(`  ✔ ${prefix}${gitignoreMessages[result.gitignoreAction]}`);
+
+  if (args.dryRun) {
+    console.log('\nDry run complete. No files were modified.\n');
+  } else {
+    console.log('\nKSquare is ready! Tell your AI coding agent: "KSquare: init"\n');
+  }
+
+  return 0;
 }
 
-try {
-  const ksquareSource = path.join(sourceDir, 'ksquare');
-  const ksquareDest = path.join(targetDir, 'ksquare');
-
-  if (fs.existsSync(ksquareSource)) {
-    copyFolderSync(ksquareSource, ksquareDest);
-    console.log('  ✔ Created ksquare/ directory with latest engine & templates');
+if (require.main === module) {
+  try {
+    const code = main(process.argv.slice(2));
+    process.exit(code);
+  } catch (err) {
+    console.error(`\nFailed to setup KSquare: ${err.message}`);
+    process.exit(1);
   }
-
-  // 2. Create or verify AGENTS.md in project root
-  const agentsDest = path.join(targetDir, 'AGENTS.md');
-  const agentsContent = `# Repository Intelligence
-This project is governed by KSquare engineering methodology.
-- Pure explanations or trivial questions: answer directly without loading blueprints.
-- Code or feature changes: read \`blueprints/status.md\` first. For non-trivial changes, follow \`ksquare/KSQUARE.md\` (proportionality, pre-code Definition of Done, Stop-or-Ask boundaries, observable evidence over exit code 0, and anti-reward-hacking).
-- Commands (\`KSquare: init\`, \`KSquare: scan\`, \`KSquare: review\`): invoke \`ksquare/KSQUARE.md\` (if \`ksquare/\` exists).
-`;
-
-  if (!fs.existsSync(agentsDest)) {
-    fs.writeFileSync(agentsDest, agentsContent, 'utf8');
-    console.log('  ✔ Created AGENTS.md root pointer');
-  } else {
-    const existing = fs.readFileSync(agentsDest, 'utf8');
-    if (!existing.includes('KSquare') && !existing.includes('KNOT')) {
-      fs.appendFileSync(agentsDest, '\n' + agentsContent, 'utf8');
-      console.log('  ✔ Appended KSquare pointer to existing AGENTS.md');
-    } else {
-      fs.writeFileSync(agentsDest, agentsContent, 'utf8');
-      console.log('  ✔ Updated AGENTS.md for KSquare');
-    }
-  }
-
-  // 3. Ensure ksquare/ is in .gitignore
-  const gitignorePath = path.join(targetDir, '.gitignore');
-  const ignoreEntry = '\n# KSquare Framework Engine (portable, project-agnostic)\nksquare/\n';
-
-  if (fs.existsSync(gitignorePath)) {
-    const currentIgnore = fs.readFileSync(gitignorePath, 'utf8');
-    if (!currentIgnore.includes('ksquare/')) {
-      fs.appendFileSync(gitignorePath, ignoreEntry, 'utf8');
-      console.log('  ✔ Added ksquare/ to .gitignore');
-    }
-  } else {
-    fs.writeFileSync(gitignorePath, ignoreEntry.trim() + '\n', 'utf8');
-    console.log('  ✔ Created .gitignore with ksquare/');
-  }
-
-  console.log('\n🚀 KSquare is ready! Tell your AI coding agent: "KSquare: init"\n');
-} catch (err) {
-  console.error('\n❌ Failed to setup KSquare:', err.message);
-  process.exit(1);
 }
+
+module.exports = { main, HELP_TEXT };

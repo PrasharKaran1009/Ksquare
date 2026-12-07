@@ -25,13 +25,23 @@ These raw Markdown templates are used by `KSquare: init` to generate the `bluepr
 - **Known Limitations**: [e.g. In-memory storage resets on restart, single worker only]
 
 ## Blueprint File Index
-- `status.md`: Active context, operating constraints, Definition of Done, and immediate tasks.
+- `status.md`: Active context, operating constraints, Locked Expectations, Definition of Done, and immediate tasks.
 - `system_design.md`: Architecture overview, component boundaries, and Verification Strategy.
 - `roadmap.md`: Phased milestone checklist and observable scale upgrade triggers.
 - `scan_report.md`: Latest read-only audit findings and automated check logs.
 - `decisions/` (Optional): Architecture Decision Records (ADRs) for high-impact choices.
 - `lessons.md` (Optional): Condition-keyed project failure lessons.
+- `iterations.tsv` (Optional): Experiment ratchet ledger for `KSquare: iterate`.
 - `documentation/` (Optional): In-depth domain specifications (architecture, API spec, pipelines).
+
+---
+
+## Locked Expectations & Target Metrics (For `KSquare: iterate`)
+*(Define immutable success targets and evaluators here during `KSquare: init` or after `KSquare: audit`. Never weaken locked evaluators to force a pass).*
+
+| Metric / Expectation | Locked Evaluator Command / Method | Baseline | Target | Status |
+|---|---|---|---|---|
+| [e.g. Core test suite] | [e.g. `npm test`] | [e.g. 0/12 passing] | [e.g. 12/12 passing] | [Pending / Met] |
 
 ---
 
@@ -61,7 +71,7 @@ These raw Markdown templates are used by `KSquare: init` to generate the `bluepr
 
 ## 2. Template: `blueprints/system_design.md`
 
-```markdown
+````markdown
 # System Design Specification
 
 ## 1. Architecture Overview
@@ -95,7 +105,7 @@ These raw Markdown templates are used by `KSquare: init` to generate the `bluepr
 - **Runtime / Health Check**: [e.g. `curl -f http://localhost:8000/health` | NOT CONFIGURED]
 - **Visual Inspection**: [e.g. Headless browser screenshot / Manual UI verification | NOT APPLICABLE]
 - **Domain-Specific Checks**: [e.g. Database schema migration test / ABI check | NOT CONFIGURED]
-```
+````
 
 ---
 
@@ -295,4 +305,16 @@ STATUS: INITIALIZED
 
 ## Proposed Plan Adjustments (Requires User Approval)
 - None.
+```
+
+---
+
+## 10. Template: `blueprints/iterations.tsv`
+*(Optional tab-separated ratchet ledger created when running `KSquare: iterate`. Logs every KEEP, REVERT, and CRASH round so fresh sessions never repeat dead ends).*
+
+```tsv
+round	timestamp	hypothesis	target_files	evaluator	metric_before	metric_after	decision	notes
+0	YYYY-MM-DDTHH:MM	Baseline measurement	-	npm test	0/10 pass	0/10 pass	BASELINE	Initial checkpoint
+1	YYYY-MM-DDTHH:MM	Example: add request lock around file write	src/queue.js	npm test	0/10 pass	7/10 pass	KEEP	Eliminated write race
+2	YYYY-MM-DDTHH:MM	Example: batch disk flushes	src/queue.js	npm test	7/10 pass	6/10 pass	REVERT	Broke timeout edge case; logged in lessons.md
 ```
