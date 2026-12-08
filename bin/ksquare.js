@@ -9,9 +9,13 @@ const HELP_TEXT = `
 KSquare v${pkg.version} — Portable AI Engineering Intelligence Framework
 
 Usage:
-  ksquare [options]
+  ksquare [update] [options]
+
+Commands:
+  update               Update an existing KSquare installation cleanly (prunes stale engine files, preserves blueprints/)
 
 Options:
+  -u, --update         Same as the 'update' command
   -t, --target <dir>   Target project directory (defaults to current working directory)
       --dry-run        Preview actions without writing any files
   -v, --version        Print version number
@@ -33,13 +37,31 @@ function main(argv) {
 
   const sourceDir = path.resolve(__dirname, '..');
   const targetDir = args.targetDir ? path.resolve(args.targetDir) : process.cwd();
-
   const prefix = args.dryRun ? '[dry-run] ' : '';
-  console.log(`\n${prefix}Initializing KSquare v${pkg.version} in: ${targetDir}`);
 
-  const result = installKsquare({ sourceDir, targetDir, dryRun: args.dryRun });
+  const result = installKsquare({
+    sourceDir,
+    targetDir,
+    dryRun: args.dryRun,
+    update: args.update,
+    version: pkg.version,
+  });
 
-  console.log(`  ✔ ${prefix}Copied ${result.copiedFiles.length} engine files into ksquare/`);
+  if (result.mode === 'update') {
+    const fromLabel = result.previousVersion === 'legacy'
+      ? 'legacy'
+      : result.previousVersion
+        ? `v${result.previousVersion}`
+        : 'existing';
+    console.log(`\n${prefix}Updating KSquare (${fromLabel} -> v${result.targetVersion}) in: ${targetDir}`);
+  } else {
+    console.log(`\n${prefix}Initializing KSquare v${result.targetVersion} in: ${targetDir}`);
+  }
+
+  console.log(`  ✔ ${prefix}Synced ${result.copiedFiles.length} engine files into ksquare/`);
+  if (result.removedFiles.length > 0) {
+    console.log(`  ✔ ${prefix}Removed ${result.removedFiles.length} stale engine file(s): ${result.removedFiles.join(', ')}`);
+  }
   if (result.skippedSymlinks.length > 0) {
     console.log(`  ! ${prefix}Skipped ${result.skippedSymlinks.length} symlink(s) in source`);
   }
@@ -60,8 +82,14 @@ function main(argv) {
   };
   console.log(`  ✔ ${prefix}${gitignoreMessages[result.gitignoreAction]}`);
 
+  if (result.preservedBlueprints) {
+    console.log(`  ✔ ${prefix}Preserved existing blueprints/ (untouched)`);
+  }
+
   if (args.dryRun) {
     console.log('\nDry run complete. No files were modified.\n');
+  } else if (result.mode === 'update') {
+    console.log(`\nKSquare v${result.targetVersion} is up to date! Your blueprints/ were preserved.\n`);
   } else {
     console.log('\nKSquare is ready! Tell your AI coding agent: "KSquare: init"\n');
   }

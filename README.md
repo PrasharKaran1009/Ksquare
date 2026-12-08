@@ -74,12 +74,38 @@ npm install -g github:PrasharKaran1009/Ksquare
 ksquare
 ```
 
+### Updating an Existing Project (Old KSquare v1 / v2 $\rightarrow$ Latest)
+
+Already using an older version of KSquare inside a project? Run this one-liner from your project root to pull the latest version from GitHub and update cleanly:
+
+```bash
+npx --yes --prefer-online github:PrasharKaran1009/Ksquare update
+```
+
+*(If installed globally: `npm install -g github:PrasharKaran1009/Ksquare && ksquare update`)*
+
+Preview what will change first without touching any files:
+
+```bash
+npx --yes --prefer-online github:PrasharKaran1009/Ksquare update --dry-run
+```
+
+**What `update` guarantees:**
+- Syncs the latest 7 engine files into `ksquare/` and writes `ksquare/.ksquare-version`.
+- Removes stale/deprecated files left over from older `ksquare/` versions.
+- Updates only the bounded `<!-- KSQUARE:START/END -->` block in `AGENTS.md` (custom user rules stay intact; legacy v1 `AGENTS.md` migrates automatically).
+- **Never touches your `blueprints/` directory**—all project history, ADRs, lessons, and tasks remain untouched.
+
 ### CLI Options
 
 ```text
-ksquare [options]
+ksquare [update] [options]
+
+Commands:
+  update               Update an existing KSquare installation cleanly (prunes stale engine files, preserves blueprints/)
 
 Options:
+  -u, --update         Same as the 'update' command
   -t, --target <dir>   Target project directory (defaults to current working directory)
       --dry-run        Preview actions without writing any files
   -v, --version        Print version number
